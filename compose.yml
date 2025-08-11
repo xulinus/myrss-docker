@@ -1,0 +1,17 @@
+services:
+  myrss:
+    hostname: "myrss"
+    container_name: "myrss"
+    build:
+      context: .
+      dockerfile: Dockerfile
+    init: true
+    tty: true
+    volumes:
+      - ./files/:/app/files/
+      - ./myrss.app:/app/app
+    environment:
+      - TZ=Europe/Stockholm
+    env_file:
+      - .env
+    command: ["/app/app"]
